@@ -1,0 +1,762 @@
+@import url("https://fonts.googleapis.com/css2?family=Calistoga&family=Inter:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --primary: #fe6a0f;
+  --primary-hover: #e55a00;
+  --dark: #0a0a0a;
+  --dark-surface: #141414;
+  --dark-card: #1f1f1f;
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --text-gray: #b3b3b3;
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  --gradient: radial-gradient(circle at top right, #2a2a2a, #000);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--dark);
+  background-image: var(--gradient);
+  color: #fff;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* --- COMPONENTES --- */
+.btn {
+  padding: 12px 30px;
+  border-radius: 50px;
+  background: var(--primary);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(254, 106, 15, 0.3);
+  font-size: 16px;
+}
+
+.btn:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(254, 106, 15, 0.5);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: none;
+}
+.btn-outline:hover {
+  border-color: #fff;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.full-width {
+  width: 100%;
+}
+
+.btn-center-wrapper {
+  text-align: center;
+  margin-top: -30px;
+  margin-bottom: 60px;
+}
+
+/* --- HEADER --- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(10, 10, 10, 0.9);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80px;
+}
+
+.logo a {
+  font-family: "Calistoga";
+  font-size: 28px;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 1px;
+}
+
+.logo span {
+  color: var(--primary);
+}
+
+/* Nav Desktop */
+nav {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 30px;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-gray);
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links a:hover {
+  color: #fff;
+}
+
+.mobile-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 32px;
+  cursor: pointer;
+  z-index: 101;
+}
+
+/* --- HERO --- */
+.hero {
+  padding: 60px 0 100px;
+  position: relative;
+}
+
+.hero-container {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.hero h1 {
+  font-family: "Calistoga";
+  font-size: clamp(40px, 5vw, 64px); /* Fluido entre desktop e mobile */
+  line-height: 1.1;
+  margin-bottom: 20px;
+  text-shadow: 0 0 40px rgba(254, 106, 15, 0.2);
+}
+
+.hero p {
+  font-size: 18px;
+  color: var(--text-gray);
+  margin-bottom: 30px;
+  max-width: 450px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.hero-img img {
+  width: 100%;
+  max-width: 550px;
+  border-radius: 30px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+/* --- SEARCH --- */
+.search {
+  margin-top: -60px;
+  position: relative;
+  z-index: 5;
+}
+
+.search-box {
+  background: var(--dark-card);
+  padding: 40px;
+  border-radius: 24px;
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow);
+}
+
+.search .title {
+  font-family: "Calistoga";
+  font-size: 28px;
+  margin-bottom: 25px;
+}
+
+.search .sides {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.input-group {
+  flex: 2;
+  position: relative;
+  min-width: 250px;
+}
+
+.input-group i {
+  position: absolute;
+  left: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-gray);
+  font-size: 20px;
+}
+
+.search input,
+.search select {
+  width: 100%;
+  padding: 16px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--glass-border);
+  background: var(--dark-surface);
+  color: #fff;
+  font-size: 16px; /* Tamanho 16px evita zoom no iOS */
+  outline: none;
+  font-family: "Inter", sans-serif;
+  appearance: none; /* Remove estilo padrão iOS */
+  -webkit-appearance: none;
+}
+
+.search input {
+  padding-left: 50px;
+}
+
+.search select {
+  flex: 1;
+  min-width: 200px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23b3b3b3%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 20px top 50%;
+  background-size: 12px auto;
+}
+
+.search input:focus,
+.search select:focus {
+  border-color: var(--primary);
+}
+
+/* --- PRODUTOS --- */
+.section-header {
+  text-align: center;
+  margin: 100px 0 50px;
+}
+
+.section-header h2 {
+  font-family: "Calistoga";
+  font-size: 42px;
+}
+
+.section-header p {
+  color: var(--primary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  padding-bottom: 80px;
+}
+
+.product-item {
+  background: var(--dark-card);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 20px;
+  transition: 0.3s;
+  text-decoration: none;
+  color: #fff;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.product-item:hover {
+  transform: translateY(-10px);
+  border-color: var(--primary);
+}
+
+.img-box {
+  height: 220px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.5s;
+}
+
+.product-item:hover .img-box img {
+  transform: scale(1.1);
+}
+
+.product-item h3 {
+  font-family: "Calistoga";
+  font-size: 22px;
+  margin-bottom: 8px;
+}
+
+.product-item p {
+  color: var(--text-gray);
+  font-size: 14px;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--glass-border);
+  padding-top: 15px;
+}
+
+.product-item strong {
+  color: var(--primary);
+  font-size: 22px;
+}
+
+.add-btn {
+  background: #fff;
+  color: #000;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.product-item:hover .add-btn {
+  background: var(--primary);
+  color: #fff;
+}
+
+.badge {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background: var(--primary);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  z-index: 2;
+}
+
+.badge.green {
+  background: #4caf50;
+}
+
+/* --- DEPOIMENTOS --- */
+.testimonials {
+  background: var(--dark-surface);
+  padding: 100px 0;
+}
+
+.testimonials h2 {
+  font-family: "Calistoga";
+  text-align: center;
+  margin-bottom: 60px;
+  font-size: 36px;
+}
+
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+}
+
+.testimonial {
+  background: var(--dark-card);
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid var(--glass-border);
+}
+
+.stars {
+  color: #ffd700;
+  margin-bottom: 15px;
+  letter-spacing: 2px;
+}
+
+.testimonial p {
+  font-style: italic;
+  color: var(--text-gray);
+  margin-bottom: 20px;
+}
+
+.author span {
+  font-weight: 700;
+  color: #fff;
+}
+
+/* --- CONTATO --- */
+.contact {
+  padding: 100px 0;
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 60px;
+}
+
+.contact-form h2 {
+  font-family: "Calistoga";
+  font-size: 36px;
+  margin-bottom: 10px;
+}
+
+.contact-form > p {
+  color: var(--text-gray);
+  margin-bottom: 30px;
+}
+
+.contact input,
+.contact textarea {
+  width: 100%;
+  padding: 18px;
+  border-radius: 12px;
+  background: var(--dark-card);
+  border: 1px solid var(--glass-border);
+  color: #fff;
+  margin-bottom: 20px;
+  font-family: "Inter", sans-serif;
+  font-size: 16px;
+}
+
+.contact input:focus,
+.contact textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+}
+
+.contact textarea {
+  min-height: 150px;
+  resize: vertical;
+}
+
+.contact-info-box {
+  background: var(--dark-card);
+  padding: 40px;
+  border-radius: 24px;
+  border: 1px solid var(--glass-border);
+}
+
+.contact-info-box h3 {
+  font-family: "Calistoga";
+  font-size: 24px;
+  margin-bottom: 30px;
+}
+
+.info-item {
+  display: flex;
+  gap: 15px;
+  margin-bottom: 25px;
+  align-items: flex-start;
+}
+
+.info-item i {
+  font-size: 24px;
+  color: var(--primary);
+  background: rgba(254, 106, 15, 0.1);
+  padding: 10px;
+  border-radius: 50%;
+}
+
+.map-container iframe {
+  width: 100%;
+  height: 200px;
+  border-radius: 16px;
+  border: none;
+  margin-top: 10px;
+}
+
+/* --- FOOTER --- */
+footer {
+  background: #000;
+  padding: 80px 0 30px;
+  border-top: 4px solid var(--primary);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  margin-bottom: 60px;
+}
+
+.footer-brand .logo {
+  font-family: "Calistoga";
+  font-size: 32px;
+  margin-bottom: 20px;
+}
+
+.footer-brand p {
+  color: var(--text-gray);
+  max-width: 300px;
+}
+
+footer h4 {
+  font-size: 18px;
+  margin-bottom: 25px;
+  color: #fff;
+}
+
+footer a {
+  display: block;
+  color: var(--text-gray);
+  text-decoration: none;
+  margin-bottom: 12px;
+  transition: 0.3s;
+}
+
+footer a:hover {
+  color: var(--primary);
+  padding-left: 5px;
+}
+
+.social-icons {
+  display: flex;
+  gap: 15px;
+}
+
+.social-icons a {
+  width: 45px;
+  height: 45px;
+  background: var(--dark-card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  font-size: 22px;
+  color: #fff;
+  border: 1px solid var(--glass-border);
+  padding: 0; /* Reset hover padding */
+}
+
+.social-icons a:hover {
+  background: var(--primary);
+  transform: translateY(-5px);
+  padding: 0;
+}
+
+.copyright {
+  text-align: center;
+  padding-top: 30px;
+  border-top: 1px solid var(--dark-card);
+  color: #555;
+  font-size: 14px;
+}
+
+/* ========================================= */
+/* --- RESPONSIVIDADE (MEDIA QUERIES) --- */
+/* ========================================= */
+
+/* Tablet & Mobile (max-width: 1024px) */
+@media (max-width: 1024px) {
+  .hero-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+  }
+
+  /* No celular, a imagem fica em cima */
+  .hero-img {
+    order: -1;
+    margin: 0 auto;
+    width: 80%;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+  }
+}
+
+/* Mobile Avançado (max-width: 900px) */
+@media (max-width: 900px) {
+  /* Botão do Menu aparece */
+  .mobile-toggle {
+    display: block;
+  }
+
+  /* Menu vira Overlay */
+  nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #000;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 100;
+    /* Animação */
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: 0.4s ease-in-out;
+  }
+
+  /* Classe ativada pelo JS */
+  nav.active {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  /* Ajustes dos links no menu mobile */
+  .nav-links {
+    flex-direction: column;
+    text-align: center;
+    gap: 30px;
+    margin-bottom: 40px;
+    font-size: 24px;
+  }
+
+  .nav-links a {
+    color: #fff;
+  }
+}
+
+/* Telas Pequenas (iPhone XR e menores - max-width: 480px) */
+@media (max-width: 480px) {
+  .header-content {
+    height: 70px;
+  }
+
+  .logo a {
+    font-size: 24px;
+  }
+
+  .hero h1 {
+    font-size: 36px;
+  }
+
+  .search-box {
+    padding: 25px 20px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+
+  .footer-brand p {
+    margin: 0 auto;
+  }
+}
+/* --- BOTÃO VOLTAR AO TOPO --- */
+.back-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--primary);
+  color: #fff;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  text-decoration: none;
+  z-index: 99; /* Fica acima de tudo, mas abaixo do menu mobile */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+
+  /* Estado inicial: Invisível */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(20px);
+  transition: all 0.3s ease-in-out;
+}
+
+.back-to-top:hover {
+  background: var(--primary-hover);
+  transform: translateY(-5px); /* Efeito de subida ao passar o mouse */
+}
+
+/* Classe que será adicionada via JS para mostrar o botão */
+.back-to-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Ajuste para mobile (para não ficar muito na borda) */
+@media (max-width: 480px) {
+  .back-to-top {
+    bottom: 15px;
+    right: 15px;
+    width: 45px;
+    height: 45px;
+    font-size: 20px;
+  }
+}
