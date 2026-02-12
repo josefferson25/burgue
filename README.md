@@ -46,4 +46,4 @@ jf-burger/
 
 1. Clone o repositório:
    ```bash
-   git clone https://github.com/seu-usuario/jf-burger.git
+https://github.com/josefferson25/burgue.git
